@@ -20,5 +20,32 @@ fun main(){
             }
         }
     }
+    check(Attempt(3,0).accuracy==0)
+    check(Attempt(4,2,errors=1).accuracy==67)
+    check(Training.best(listOf(Attempt(3,2),Attempt(3,8),Attempt(3,10,level=Level.HARD)),3)==8)
+    for(level in Level.values()){
+        check(Training.grid(level.side).sorted()==(1..level.side*level.side).toList())
+        val ops=mutableSetOf<String>()
+        repeat(1000){
+            val q=Quiz.math(level)
+            val (left,op,right)=q.prompt.split(" ")
+            val a=left.toInt()
+            val b=right.toInt()
+            ops.add(op)
+            val answer=when(op){
+                "+" -> a+b
+                "−" -> a-b
+                "×" -> a*b
+                "÷" -> { check(a%b==0); a/b }
+                else -> error(op)
+            }
+            check(q.options.size==4 && q.options.distinct().size==4)
+            check(q.options[q.answer].toInt()==answer)
+            val color=Quiz.stroop()
+            check(color.options.size==4 && color.options[color.answer]!=color.prompt)
+        }
+        check(ops==if(level==Level.EASY) setOf("+","−") else setOf("+","−","×","÷"))
+    }
+    println("OK: 3000 math and Stroop questions, accuracy, levels")
     println("OK: records, date boundaries, 100 boards and 100 memory sessions")
 }
