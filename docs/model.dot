@@ -1,0 +1,9 @@
+digraph G {
+graph[bgcolor=white,pad=0.15,nodesep=0.24,ranksep=0.4,fontname="Arial",dpi=200]
+node[shape=box,fontname="Arial",fontsize=13,style=filled,fillcolor="#EDF5F4",color="#2C5952",margin="0.14,0.10"]
+edge[fontname="Arial",fontsize=11,color="#344947",arrowsize=0.7]
+node[shape=record]
+a[label="{«table» attempt|id : INTEGER «PK»\lmode : INTEGER NOT NULL\lvalue : INTEGER NOT NULL\lday : TEXT NOT NULL\l}"]
+b[label="{«data class» Attempt|mode : Int\lvalue : Int\ldate : LocalDate\l}"]
+c[label="{«service» Journal|save() · history()}"];c->a[label="SQL"];c->b[label="создаёт"];{rank=same;a;b}
+}

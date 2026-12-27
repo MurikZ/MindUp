@@ -1,0 +1,13 @@
+digraph G {
+graph[bgcolor=white,pad=0.15,nodesep=0.24,ranksep=0.4,fontname="Arial",dpi=200]
+node[shape=box,fontname="Arial",fontsize=13,style=filled,fillcolor="#EDF5F4",color="#2C5952",margin="0.14,0.10"]
+edge[fontname="Arial",fontsize=11,color="#344947",arrowsize=0.7]
+node[shape=record]
+ui[label="{MainActivity|home() · play() · stats()|result() · onPause()}"]
+db[label="{Journal|save(Attempt)\lhistory()\l}"]
+m[label="{Memory|length · pattern · cursor|tap(tile)}"]
+a[label="{Attempt|mode: Int\lvalue: Int\ldate: LocalDate\l}"]
+t[label="{Training|grid() · sequence()\lbest() · week()\l}"]
+f[label="{Forecast|minimum = 8|predict(history)}"]
+ui->{m db f t};db->a[style=dashed];t->a[style=dashed];m->t[style=dashed]
+}

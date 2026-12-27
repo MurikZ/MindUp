@@ -1,0 +1,8 @@
+digraph G {
+graph[bgcolor=white,pad=0.15,nodesep=0.24,ranksep=0.4,fontname="Arial",dpi=200]
+node[shape=box,fontname="Arial",fontsize=13,style=filled,fillcolor="#EDF5F4",color="#2C5952",margin="0.14,0.10"]
+edge[fontname="Arial",fontsize=11,color="#344947",arrowsize=0.7]
+rankdir=TB
+a[shape=point];b[label="Считать историю памяти"];c[shape=diamond,label="Есть 8 попыток?"];d[label="Показать остаток"];e[label="Оставить до 60 результатов"];f[label="Найти три ближайшие пары"];g[label="Взять медиану их продолжений"];h[shape=doublecircle,label="",width=.2]
+a->b->c;c->d[label="Нет"];c->e[label="Да"];e->f->g->h;d->h
+}

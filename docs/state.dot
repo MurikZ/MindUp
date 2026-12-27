@@ -1,0 +1,9 @@
+digraph G {
+graph[bgcolor=white,pad=0.15,nodesep=0.24,ranksep=0.4,fontname="Arial",dpi=200]
+node[shape=box,fontname="Arial",fontsize=13,style=filled,fillcolor="#EDF5F4",color="#2C5952",margin="0.14,0.10"]
+edge[fontname="Arial",fontsize=11,color="#344947",arrowsize=0.7]
+rankdir=TB
+start[shape=point]
+a[label="Показ ряда"];b[label="Ожидание ввода"];c[label="Проверка касания"];d[label="Итог"];e[label="Увеличение длины"]
+start->a;a->b[label="Показ завершён"];b->c[label="Касание"];c->d[label="Ошибка или пройден ряд 9"];c->b[label="Верно, ряд продолжается"];c->e[label="Ряд пройден, длина < 9"];e->a
+}

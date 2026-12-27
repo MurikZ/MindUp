@@ -1,0 +1,14 @@
+digraph G {
+graph[bgcolor=white,pad=0.15,nodesep=0.24,ranksep=0.4,fontname="Arial",dpi=200]
+node[shape=box,fontname="Arial",fontsize=13,style=filled,fillcolor="#EDF5F4",color="#2C5952",margin="0.14,0.10"]
+edge[fontname="Arial",fontsize=11,color="#344947",arrowsize=0.7]
+rankdir=LR
+u[shape=plaintext,label="Пользователь"]
+subgraph cluster_app {label="MindUp";color="#78918B";node[shape=ellipse]
+a[label="Пройти тренировку"]
+b[label="Посмотреть рекорды"]
+c[label="Проверить цель дня"]
+d[label="Узнать прогноз памяти"]
+e[label="Повторить попытку"]}
+u->{a b c d}[dir=none];e->a[style=dashed,label="«extend»"]
+}
